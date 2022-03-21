@@ -15,9 +15,12 @@ To authenticate application uses /authenticationApp URL.
 #### Type: GET (Get if current token is valid)
 * Endpoint: /authenticationApp
 * Required parameters:
->     token: The current token
-* Result:
->     Success:
+>     token: (string) The current token
+* Response:
+>      Success:
 >         status: 200
 >         data: 
->             user_id
+>             user_id (UUID)
+**     Error:
+>         status: 100
+>         message: (string) Detailed error information 
