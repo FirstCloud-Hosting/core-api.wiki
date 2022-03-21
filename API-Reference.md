@@ -21,6 +21,6 @@ To authenticate application uses /authenticationApp URL.
 >         status: 200
 >         data: 
 >             user_id (UUID)
-**     Error:
+>      Error:
 >         status: 100
 >         message: (string) Detailed error information 
