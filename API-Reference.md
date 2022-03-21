@@ -13,14 +13,33 @@ The core-API uses user accounts or API keys to authenticate users or application
 To authenticate application uses /authenticationApp URL.
 
 #### Type: GET (Get if current token is valid)
+##### Request:
 * Endpoint: /authenticationApp
 * Required parameters:
 >     token: (string) The current token
-* Response:
->      Success:
+##### Response:
+* Success:
 >         status: 200
 >         data: 
 >             user_id (UUID)
->      Error:
+* Error:
 >         status: 100
 >         message: (string) Detailed error information 
+
+#### Type: POST (Authenticate application)
+##### Request:
+* Endpoint: /authenticationApp
+* Required parameters:
+>     organizationKey: (string) Organization Key (Common for all applications on same organization)
+>     secretKey: (string) Secret Key (Unique key per application)
+##### Response:
+* Success:
+>         status: 200
+>         data:
+>             token (string)
+>             user_id (UUID)
+>             group_id (UUID)
+>             expiration (integer)
+* Error:
+>         status: 100
+>         message: (string) Detailed error information
